@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Treino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: direto, de academia — curto, imperativo, motivador sem gritar.
+   IDEA: a ficha de treino plastificada colada no espelho, com a foto do movimento ao lado.
+   PICTURE: fotos reais do exercício alternando entre posição inicial e final.
+   COLOUR and TYPE: cobalto dominante, branco de apoio, coral nos halteres e no que já foi feito; Barlow Condensed + Barlow.
+   LAYOUT: dias em abas no topo; palco grande + ficha do exercício; lista do dia ao lado (embaixo no celular). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0e1a);--ink:light-dark(#10131f,#eef0fb);--mut:light-dark(#5b6075,#a2a7c0);--line:light-dark(#e3e5ee,#23273b);--card:light-dark(#f3f4f9,#151829);--st:light-dark(#2340f0,#1c30c4);--st2:light-dark(#1a33cf,#16279f);--ac:#ff6d4a;--acInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{background:var(--st);color:#fff;padding:18px max(5vw,16px) 0}
+.top .in{max-width:1240px;margin:0 auto}
+.hd{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:44px;font-weight:800;letter-spacing:.01em}
+.prog{font-size:15px;opacity:.85;text-align:right}
+.bar{height:6px;background:rgba(255,255,255,.22);border-radius:3px;margin-top:6px;width:200px;max-width:100%;margin-left:auto;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .3s}
+.tabs{display:flex;gap:6px;margin-top:16px}
+.tab{flex:1;max-width:220px;border:0;background:rgba(255,255,255,.12);color:#fff;padding:10px 14px 12px;border-radius:12px 12px 0 0;text-align:left;min-height:60px}
+.tab b{display:block;font:700 24px/1 "Barlow Condensed",sans-serif}
+.tab span{font-size:13px;opacity:.8}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab .hoje{background:var(--ac);color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:3px;opacity:1}
+main{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.stage{position:sticky;top:12px}
+.fig{position:relative;background:var(--st2);border-radius:20px;aspect-ratio:3/2;overflow:hidden}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.fig img.off{opacity:0}
+.ph{position:absolute;left:12px;bottom:12px;background:rgba(16,19,31,.72);color:#fff;border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px}
+.ph i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:7px;vertical-align:1px}
+.ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.ctl button{border:0;background:rgba(16,19,31,.72);color:#fff;border-radius:99px;height:44px;min-width:44px;padding:0 14px;font-weight:600}
+.num{position:absolute;left:12px;top:12px;background:rgba(16,19,31,.72);border-radius:99px;padding:2px 10px;color:#fff;font:700 18px "Barlow Condensed",sans-serif}
+.info{padding:18px 2px 0}
+.info h2{font-size:38px;font-weight:800}
+.mus{color:var(--mut);margin:4px 0 12px}
+.cues{margin:0 0 16px;padding:0;list-style:none;counter-reset:c}
+.cues li{counter-increment:c;padding:6px 0 6px 38px;position:relative;border-top:1px solid var(--line)}
+.cues li::before{content:counter(c);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:var(--st);color:#fff;font:700 15px/26px "Barlow Condensed";text-align:center}
+.cfg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cf{background:var(--card);border-radius:12px;padding:6px 8px 8px;display:flex;flex-direction:column;gap:2px}
+.cf label{font-size:13px;color:var(--mut);padding-left:4px}
+.step{display:flex;align-items:center;gap:2px}
+.step button{width:40px;height:40px;border:0;border-radius:10px;background:transparent;font-size:22px;font-weight:600}
+.step button:hover{background:var(--line)}
+.step output,.step input{width:48px;text-align:center;font:700 22px "Barlow Condensed",sans-serif;color:var(--ink);background:transparent;border:0}
+.step input{width:64px;border-bottom:2px solid var(--line);font-size:22px}
+.sets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.set{min-width:56px;height:52px;border-radius:14px;border:2px solid var(--line);background:transparent;font:700 20px "Barlow Condensed";display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.set small{font:500 11px Barlow;color:var(--mut)}
+.set.on{background:var(--ac);border-color:var(--ac);color:var(--acInk)}
+.set.on small{color:#fff}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.list{display:flex;flex-direction:column;gap:8px}
+.list h3{font-size:22px;font-weight:700;margin-bottom:4px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:16px;border:2px solid transparent;background:var(--card);text-align:left;width:100%}
+.row[aria-current=true]{border-color:var(--st)}
+.row img{width:64px;height:56px;border-radius:10px;background:var(--st);display:block;object-fit:cover}
+.row b{display:block;font:700 20px/1.1 "Barlow Condensed";}
+.row .meta{font-size:14px;color:var(--mut)}
+.dots{display:flex;gap:4px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ac)}
+.row.done b{text-decoration:line-through;text-decoration-color:var(--ac);text-decoration-thickness:2px}
+.reset{align-self:flex-start;border:0;background:none;color:var(--mut);text-decoration:underline;padding:10px 4px;min-height:44px}
+.rest{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);transition:transform .3s;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 12px 10px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(440px,calc(100% - 24px));flex-wrap:wrap}
+.rest:not(.show){visibility:hidden;transition:transform .3s,visibility 0s .3s}.rest.show{transform:translate(-50%,0)}
+.rest .t{font:800 34px/1 "Barlow Condensed";font-variant-numeric:tabular-nums;min-width:74px}
+.rest .l{font-size:13px;opacity:.75;flex:1;line-height:1.2}
+.rest button{border:0;border-radius:10px;height:44px;padding:0 12px;background:rgba(127,127,127,.25);font-weight:600}
+.rest button.p{background:var(--ac);color:#fff}
+.rest.end{background:var(--ac);color:#fff}
+@media(max-width:820px){.prog{text-align:left;width:100%}.bar{margin-left:0}main{grid-template-columns:minmax(0,1fr)}.stage{position:static}h1{font-size:36px}.info h2{font-size:32px}}
+@media(max-width:420px){.tab{padding:8px 10px 10px}.tab b{font-size:21px}.tab span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.bar i,.rest,.fig img{transition:none}}
+.cred a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="hd"><h1>Meu Treino</h1><div class="prog"><span id="pt"></span><div class="bar"><i id="pb"></i></div></div></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+<main>
+  <section class="stage" aria-live="polite">
+    <div class="fig"><img id="i0" alt=""><img id="i1" alt="" class="off">
+      <span class="num" id="num"></span><span class="ph" id="ph"><i></i>Posição 1</span>
+      <div class="ctl"><button id="slow" title="Velocidade">1×</button><button id="play" title="Pausar">❚❚</button></div>
+    </div>
+    <div class="info">
+      <h2 id="nm"></h2><p class="mus" id="mu"></p>
+      <ol class="cues" id="cu"></ol>
+      <div class="cfg">
+        <div class="cf"><label>Séries</label><div class="step"><button data-k="s" data-d="-1" aria-label="Menos séries">−</button><output id="vs"></output><button data-k="s" data-d="1" aria-label="Mais séries">+</button></div></div>
+        <div class="cf"><label>Repetições</label><div class="step"><button data-k="r" data-d="-1" aria-label="Menos repetições">−</button><output id="vr"></output><button data-k="r" data-d="1" aria-label="Mais repetições">+</button></div></div>
+        <div class="cf"><label for="kg">Carga (kg)</label><div class="step"><input id="kg" type="number" inputmode="decimal" min="0" step="0.5" placeholder="—"></div></div>
+      </div>
+      <div class="sets" id="sets"></div>
+      <p class="note" id="nt"></p>
+      <p class="note cred">Fotos: <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a> (domínio público).</p>
+    </div>
+  </section>
+  <section class="list" id="list"></section>
+</main>
+<div class="rest" id="rest" role="timer">
+  <span class="t" id="rt">1:00</span><span class="l" id="rl">Descanso</span>
+  <button id="rm">−15s</button><button id="rp">+15s</button><button class="p" id="rs">Pular</button>
+</div>
+<script>
+{
+// ---------- Exercícios (fotos em img/<id>-0.jpg = início, -1.jpg = fim) ----------
+const EX={
+ bulgaro:{n:'Agachamento búlgaro',m:'Quadríceps e glúteos',nt:'Repetições por perna. A foto usa barra; faça igual segurando os halteres.',
+  c:['Pé de trás apoiado no banco, peito do pé para baixo.','Desça reto até o joelho de trás quase tocar o chão.','Suba empurrando pelo calcanhar da perna da frente.']},
+ remuni:{n:'Remada unilateral',m:'Costas (dorsal) e bíceps',nt:'Repetições por braço.',
+  c:['Joelho e mão do mesmo lado apoiados no banco, costas retas.','Puxe o halter em direção ao quadril, cotovelo rente ao corpo.','Desça devagar até estender o braço.']},
+ supinc:{n:'Supino inclinado',m:'Peitoral superior, ombros e tríceps',
+  c:['Banco a 30–45°, escápulas encaixadas e pés firmes.','Desça os halteres até a linha do peito, cotovelos a ~45°.','Empurre para cima aproximando os halteres no topo.']},
+ rosca:{n:'Rosca direta',m:'Bíceps',
+  c:['Cotovelos colados ao tronco e parados.','Suba com as palmas para cima, sem balançar o corpo.','Desça controlando até quase estender.']},
+ flexfech:{n:'Tríceps flexão fechada',m:'Tríceps e peitoral',
+  c:['Mãos na largura dos ombros ou um pouco mais juntas.','Desça com os cotovelos rentes ao corpo, apontando para trás.','Corpo em prancha: quadril alinhado o tempo todo.']},
+ cruci:{n:'Crucifixo',m:'Peitoral',sug:1,
+  c:['Deitado no banco, halteres acima do peito, palmas uma de frente para a outra.','Abra os braços em arco com os cotovelos levemente flexionados.','Desça até sentir o peito alongar e volte como num abraço.']},
+ elevlat:{n:'Elevação lateral',m:'Ombros (deltoide lateral)',
+  c:['Em pé, cotovelos levemente flexionados.','Eleve os braços pelas laterais até a altura dos ombros.','Desça devagar, sem usar impulso do corpo.']},
+ goblet:{n:'Agachamento goblet',m:'Quadríceps, glúteos e core',nt:'A foto usa kettlebell; com halter, segure-o na vertical pela ponta.',
+  c:['Segure um halter na vertical junto ao peito.','Pés na largura dos ombros; desça sentando entre os calcanhares.','Peito aberto, joelhos na direção dos pés; suba empurrando o chão.']},
+ roscadentro:{n:'Rosca direta pra dentro',m:'Bíceps e braquial',nt:'Alternada: cada braço sobe cruzando à frente do corpo.',
+  c:['Cotovelo fixo ao lado do corpo.','Suba o halter cruzando em direção ao ombro oposto.','Alterne os braços, descendo devagar.']},
+ supinohal:{n:'Supino com halteres',m:'Peitoral, ombros e tríceps',
+  c:['Deitado no banco reto, pés firmes no chão.','Desça os halteres até a linha do peito.','Empurre até estender os braços, sem bater os halteres.']},
+ desenv:{n:'Desenvolvimento com halteres',m:'Ombros e tríceps',
+  c:['Sentado ou em pé, halteres na altura das orelhas.','Empurre para cima até quase estender os braços.','Desça até os cotovelos ficarem na linha dos ombros.']},
+ remsup:{n:'Remada curvada supinada',m:'Costas e bíceps',nt:'A foto usa barra; com halteres a pegada é a mesma, palmas para frente.',
+  c:['Tronco inclinado à frente, coluna neutra, joelhos levemente flexionados.','Pegada supinada: palmas viradas para frente.','Puxe os halteres até o abdômen, apertando as escápulas.']},
+ frances:{n:'Tríceps francês',m:'Tríceps',
+  c:['Segure um halter com as duas mãos acima da cabeça.','Desça atrás da cabeça dobrando apenas os cotovelos.','Cotovelos apontados para cima; estenda até o topo.']},
+ pant:{n:'Panturrilha unilateral com halter',m:'Panturrilhas',sug:1,nt:'Repetições por perna. A foto mostra as duas pernas; faça uma de cada vez, apoiando a mão numa parede.',
+  c:['Ponta do pé num degrau, a outra perna dobrada para trás.','Desça o calcanhar abaixo do degrau para alongar.','Suba na ponta do pé o máximo possível e segure 1 segundo.']},
+ stiff:{n:'Stiff com halteres',m:'Posteriores de coxa e glúteos',
+  c:['Joelhos levemente flexionados e fixos.','Leve o quadril para trás descendo os halteres rente às pernas.','Coluna reta; suba contraindo os glúteos.']},
+ pullover:{n:'Pullover com halter',m:'Dorsal e peitoral',
+  c:['Deitado, segure um halter com as duas mãos acima do peito.','Leve o halter para trás da cabeça em arco, braços quase estendidos.','Volte até acima do peito sem tirar o quadril do banco.']},
+ flexcarga:{n:'Flexão com carga',m:'Peitoral, ombros e tríceps',nt:'A foto mostra a flexão sem carga; o movimento é o mesmo com a anilha nas costas.',
+  c:['Anilha ou mochila com peso nas costas, sobre as escápulas.','Mãos um pouco além da largura dos ombros.','Desça com o corpo alinhado até o peito quase tocar o chão.']},
+ arnold:{n:'Desenvolvimento Arnold',m:'Ombros',
+  c:['Comece com os halteres na frente do rosto, palmas para você.','Ao subir, abra os cotovelos e gire as palmas para frente.','Inverta o movimento na descida.']},
+ martelo:{n:'Rosca martelo',m:'Bíceps, braquial e antebraço',
+  c:['Palmas viradas uma para a outra (pegada neutra).','Suba o halter sem mexer o cotovelo.','Alterne os braços e desça devagar.']},
+ remcurv:{n:'Remada curvada',m:'Costas e posterior de ombro',
+  c:['Tronco inclinado, coluna neutra, joelhos levemente flexionados.','Pegada pronada: palmas viradas para trás.','Puxe os halteres em direção à parte baixa do peito.']},
+ testa:{n:'Tríceps testa',m:'Tríceps',
+  c:['Deitado, braços estendidos acima do peito.','Dobre só os cotovelos, levando os halteres até perto da testa.','Estenda de volta sem abrir os cotovelos.']}
+};
+const DAYS=[
+ {k:'seg',d:'Segunda',w:1,x:[['bulgaro',3,10],['remuni',3,10],['supinc',3,10],['rosca',3,10],['flexfech',3,10],['cruci',3,10],['elevlat',3,10]]},
+ {k:'qua',d:'Quarta',w:3,x:[['goblet',4,10],['roscadentro',4,10],['supinohal',4,10],['desenv',4,10],['remsup',4,10],['frances',4,10],['pant',4,12]]},
+ {k:'sex',d:'Sexta',w:5,x:[['stiff',4,8],['pullover',4,10],['flexcarga',4,10],['arnold',4,10],['martelo',4,10],['remcurv',4,10],['testa',4,10]]}
+];
+
+
+// ---------- Estado ----------
+const today=new Date(),pad=n=>String(n).padStart(2,'0'),dkey=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+let st={cfg:{},done:{},rest:60};
+try{st={...st,...JSON.parse(localStorage.getItem('meutreino-v1')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('meutreino-v1',JSON.stringify(st))}catch(e){}};
+const wd=today.getDay(),todayDay=DAYS.find(d=>d.w===wd);
+let day=(todayDay||DAYS.find(d=>d.w>wd)||DAYS[0]).k;
+try{const h=location.hash.slice(1);if(DAYS.some(d=>d.k===h))day=h}catch(e){}
+let cur=0,shown='';
+const D=()=>DAYS.find(d=>d.k===day);
+const cfg=(i)=>{const e=D().x[i],c=st.cfg[e[0]]||{};return{s:c.s||e[1],r:c.r||e[2],kg:c.kg??''}};
+const dk=()=>dkey+'|'+day;
+const done=(i)=>{const d=st.done[dk()]||{},id=D().x[i][0];return d[id]||[]};
+function setDone(i,j){const k=dk(),id=D().x[i][0];st.done[k]=st.done[k]||{};const a=(st.done[k][id]||[]).slice();a[j]=!a[j];st.done[k][id]=a;
+  for(const key in st.done)if(!key.startsWith(dkey))delete st.done[key];save();render();if(a[j])startRest(i,j)}
+
+const $=id=>document.getElementById(id);
+function render(){
+  $('tabs').innerHTML=DAYS.map(d=>`<button class="tab" role="tab" data-d="${d.k}" aria-selected="${d.k===day}"><b>${d.d}${todayDay&&todayDay.k===d.k?'<span class="hoje">hoje</span>':''}</b><span>${d.x.length} exercícios</span></button>`).join('');
+  const x=D().x;let fin=0;
+  $('list').innerHTML=`<h3>Treino de ${D().d.toLowerCase()}</h3>`+x.map((e,i)=>{const c=cfg(i),dn=done(i),n=dn.filter(Boolean).length;if(n>=c.s)fin++;
+    return`<button class="row${n>=c.s?' done':''}" data-i="${i}" aria-current="${i===cur}"><img src="img/${e[0]}-1.jpg" alt="" loading="lazy"><span><b>${EX[e[0]].n}</b><span class="meta">${c.s} × ${c.r}${c.kg!==''?' · '+c.kg+' kg':''}${EX[e[0]].sug&&!st.cfg[e[0]]?' · sugestão':''}</span></span><span class="dots">${Array.from({length:c.s},(_,j)=>`<i class="${dn[j]?'on':''}"></i>`).join('')}</span></button>`}).join('')
+    +`<button class="reset" id="reset">Zerar séries de hoje</button>`;
+  $('pt').textContent=`${fin} de ${x.length} exercícios feitos`;$('pb').style.width=(fin/x.length*100)+'%';
+  const e=x[cur],ex=EX[e[0]],c=cfg(cur),dn=done(cur);
+  $('num').textContent=`${cur+1}/${x.length}`;$('nm').textContent=ex.n;$('mu').textContent=ex.m;
+  $('cu').innerHTML=ex.c.map(t=>`<li>${t}</li>`).join('');
+  $('vs').textContent=c.s;$('vr').textContent=c.r;if(document.activeElement!==$('kg'))$('kg').value=c.kg;
+  $('sets').innerHTML=Array.from({length:c.s},(_,j)=>`<button class="set${dn[j]?' on':''}" data-j="${j}" aria-pressed="${!!dn[j]}">${dn[j]?'✓':j+1}<small>${c.r} reps</small></button>`).join('');
+  $('nt').textContent=[ex.nt,ex.sug&&!st.cfg[e[0]]?'Séries e repetições não informadas na sua ficha: valores sugeridos, ajuste acima.':'','Toque numa série para marcar e iniciar o descanso.'].filter(Boolean).join(' ');
+  if(shown!==e[0]){shown=e[0];$('i0').src=`img/${e[0]}-0.jpg`;$('i1').src=`img/${e[0]}-1.jpg`;$('i0').alt=ex.n+': posição 1';$('i1').alt=ex.n+': posição 2';ph=0;showPh()}
+}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('button');if(!t)return;
+  if(t.dataset.d&&t.classList.contains('tab')){day=t.dataset.d;cur=0;try{history.replaceState(null,'','#'+day)}catch(e){}render();return}
+  if(t.classList.contains('row')){cur=+t.dataset.i;render();if(innerWidth<=820)document.querySelector('.stage').scrollIntoView({behavior:'smooth'});return}
+  if(t.classList.contains('set')){setDone(cur,+t.dataset.j);return}
+  if(t.dataset.k){const id=D().x[cur][0],c=cfg(cur);const v=Math.max(1,Math.min(t.dataset.k==='s'?8:50,c[t.dataset.k]+ +t.dataset.d));st.cfg[id]={...st.cfg[id],s:c.s,r:c.r,[t.dataset.k]:v};save();render();return}
+  if(t.id==='reset'){delete st.done[dk()];save();render();return}
+});
+$('kg').addEventListener('input',ev=>{const id=D().x[cur][0],c=cfg(cur);st.cfg[id]={...st.cfg[id],s:c.s,r:c.r,kg:ev.target.value};save();render()});
+
+// ---------- Alternância das fotos ----------
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,ph=0,tm=null;
+const SP=[1,.6,1.5];
+function showPh(){$('i1').classList.toggle('off',!ph);$('ph').innerHTML='<i></i>'+(ph?'Posição 2':'Posição 1')}
+function tick(){clearTimeout(tm);if(!playing)return;tm=setTimeout(()=>{ph=1-ph;showPh();tick()},1600/speed)}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶';$('play').title=playing?'Pausar':'Reproduzir';tick()};
+$('play').textContent=playing?'❚❚':'▶';
+$('slow').onclick=()=>{speed=SP[(SP.indexOf(speed)+1)%SP.length];$('slow').textContent=String(speed).replace('.',',')+'×';tick()};
+document.querySelector('.fig').addEventListener('click',ev=>{if(ev.target.closest('button'))return;ph=1-ph;showPh();tick()});
+
+// ---------- Descanso ----------
+let rest=0,rt=null,ctx=null;
+function beep(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(o=>{const g=ctx.createGain(),s=ctx.createOscillator();s.frequency.value=880;g.gain.setValueAtTime(.2,ctx.currentTime+o);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+o+.2);s.connect(g).connect(ctx.destination);s.start(ctx.currentTime+o);s.stop(ctx.currentTime+o+.22)})}catch(e){}}
+function showRest(){const m=Math.floor(Math.max(rest,0)/60),s=Math.max(rest,0)%60;$('rt').textContent=`${m}:${pad(s)}`}
+function startRest(i,j){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
+  const c=cfg(i);rest=st.rest||60;$('rest').classList.add('show');$('rest').classList.remove('end');
+  $('rl').textContent=j+1>=c.s?'Exercício concluído! Descanse antes do próximo.':`Descanso · próxima: série ${j+2} de ${c.s}`;
+  showRest();clearInterval(rt);rt=setInterval(()=>{rest--;showRest();if(rest===0){beep();$('rest').classList.add('end');$('rl').textContent='Bora! Próxima série.'}if(rest<=-6)stopRest()},1000)}
+function stopRest(){clearInterval(rt);$('rest').classList.remove('show')}
+$('rs').onclick=stopRest;
+$('rp').onclick=()=>{rest+=15;st.rest=Math.min(300,(st.rest||60)+15);save();showRest()};
+$('rm').onclick=()=>{rest=Math.max(0,rest-15);st.rest=Math.max(15,(st.rest||60)-15);save();showRest()};
+
+render();tick();
+}
+</script>
+</body>
+</html>
